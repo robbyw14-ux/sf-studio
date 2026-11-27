@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101722">
+<title>Stockfish Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111a;--panel:#141e2b;--panel2:#1b2939;--line:#29394c;--text:#edf3fb;--muted:#9aabc0;--accent:#71c5a5;--gold:#e7bd70;--light:#e8edf1;--dark:#6c8296}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#23354a 0,var(--bg) 55%);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:20px 16px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#a5e4ca,#4c9e84);display:grid;place-items:center;color:#10251e;font-size:25px;font-weight:800}.eyebrow{color:var(--accent);font-size:10px;letter-spacing:2px;font-weight:800}.brand h1{font-size:21px;margin:2px 0 0;letter-spacing:-.5px}.engine-pill{border:1px solid #315b50;color:#a9e5cc;background:#153329;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:700;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(290px,.9fr);gap:16px;align-items:start}.panel{background:linear-gradient(180deg,#172331,#121b27);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 45px #0003;overflow:hidden}.panelhead{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panelhead h2{font-size:13px;margin:0;letter-spacing:.3px}.sub{font-size:11px;color:var(--muted)}
+.boardarea{padding:16px}.board{width:100%;max-width:620px;margin:auto;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:5px solid #314356;border-radius:7px;overflow:hidden;box-shadow:0 10px 28px #0006;touch-action:manipulation}.sq{border:0;padding:0;display:grid;place-items:center;position:relative;font-size:clamp(25px,6.8vw,56px);line-height:1;cursor:pointer;user-select:none}.sq.light{background:#dce4e8;color:#172332}.sq.dark{background:#7890a3;color:#172332}.sq.selected{box-shadow:inset 0 0 0 4px #e8bd70}.sq.legal:after{content:"";position:absolute;width:23%;height:23%;border-radius:50%;background:#19304466}.sq.capture:after{content:"";position:absolute;inset:5%;border:4px solid #19304466;border-radius:50%}.piece{filter:drop-shadow(0 2px 1px #0005);z-index:1}.coordinates{position:absolute;font-size:9px;font-weight:800;opacity:.7;left:4px;top:3px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.btn,select,input{font:inherit}.btn{background:#223246;color:var(--text);border:1px solid #3a4d62;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:700;cursor:pointer}.btn.primary{background:#2b725e;border-color:#398d74}.btn:disabled{opacity:.35}.btn:active{transform:translateY(1px)}
+.right{display:grid;gap:14px}.evalbox{padding:15px 17px}.evalrow{display:flex;align-items:end;justify-content:space-between}.eval{font-size:34px;font-weight:750;letter-spacing:-1px}.eval small{font-size:12px;color:var(--muted);font-weight:500}.evalbar{height:8px;border-radius:9px;background:#27394c;margin-top:13px;overflow:hidden}.evalfill{height:100%;width:50%;background:linear-gradient(90deg,#e6e9ed,#7dc8a9);transition:width .3s}
+.enginecontrols{padding:14px 17px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}.field select,.field input{width:100%;background:#0e1722;border:1px solid #34465a;color:var(--text);border-radius:9px;padding:10px;font-size:12px}
+.moves{padding:0 17px 16px}.movehead{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:12px 0;border-top:1px solid var(--line)}.move{display:grid;grid-template-columns:34px 1fr 1fr;gap:8px;padding:7px 8px;border-radius:7px;font-size:13px}.move:nth-child(even){background:#ffffff08}.move .num{color:var(--muted)}.move .best{color:var(--accent);font-weight:700}
+.status{padding:11px 14px;border-radius:10px;background:#0d1722;border:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.5;margin:0 16px 16px}.status.ready{color:#a8e2c9;border-color:#315b50}.status.error{color:#f0b6a9;border-color:#70443d}
+.fen{padding:0 17px 16px}.fen label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}.fenrow{display:flex;gap:7px}.fen input{min-width:0;flex:1;background:#0e1722;border:1px solid #34465a;color:var(--text);border-radius:9px;padding:9px;font-size:10px}.foot{color:#8091a5;font-size:10px;line-height:1.6;text-align:center;margin:18px auto 0;max-width:720px}
+@media(max-width:760px){.wrap{padding:14px 11px 30px}.layout{grid-template-columns:1fr}.right{grid-template-columns:1fr}.sq{font-size:clamp(28px,10vw,50px)}.brand h1{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">♞</div><div><div class="eyebrow">LOCAL CHESS ANALYSIS</div><h1>Stockfish Studio</h1></div></div><div class="engine-pill" id="enginePill">ENGINE • CONNECTING</div></header>
+<main class="layout">
+<section class="panel">
+ <div class="panelhead"><h2>ANALYSIS BOARD</h2><span class="sub" id="turnLabel">White to move</span></div>
+ <div class="boardarea"><div class="board" id="board" aria-label="Chessboard"></div>
+ <div class="controls">
+  <button class="btn" id="startBtn">↺ New game</button><button class="btn" id="undoBtn">↶ Undo</button><button class="btn" id="flipBtn">⇅ Flip board</button><button class="btn primary" id="analyzeBtn">▶ Analyze position</button>
+ </div></div>
+ <div class="fen"><label for="fenInput">Position (FEN)</label><div class="fenrow"><input id="fenInput" spellcheck="false" value="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"><button class="btn" id="loadFen">Load</button></div></div>
+</section>
+<aside class="right">
+ <section class="panel">
+  <div class="panelhead"><h2>ENGINE EVALUATION</h2><span class="sub" id="depthLabel">Depth —</span></div>
+  <div class="evalbox"><div class="evalrow"><div class="eval" id="eval">— <small>waiting</small></div><span class="sub" id="nodes">No analysis yet</span></div><div class="evalbar"><div class="evalfill" id="evalFill"></div></div></div>
+  <div class="enginecontrols">
+   <div class="field"><label for="depth">Search depth</label><select id="depth"><option value="10">10 • quick</option><option value="14" selected>14 • balanced</option><option value="18">18 • deeper</option><option value="22">22 • intensive</option></select></div>
+   <div class="field"><label for="lines">Candidate lines</label><select id="lines"><option value="1">1 line</option><option value="2" selected>2 lines</option><option value="3">3 lines</option></select></div>
+  </div>
+  <div class="moves"><div class="movehead"><span>TOP CANDIDATES</span><span>ENGINE LINE</span></div><div id="moveList"><div class="sub">Analyze a position to see candidate moves.</div></div></div>
+  <div class="status" id="status">Loading the Stockfish engine. The first load needs an internet connection.</div>
+ </section>
+ <section class="panel">
+  <div class="panelhead"><h2>GAME TOOLS</h2><span class="sub">Practice & review</span></div>
+  <div class="enginecontrols">
+   <div class="field"><label for="side">Board orientation</label><select id="side"><option value="white">White at bottom</option><option value="black">Black at bottom</option></select></div>
+   <div class="field"><label for="promotion">Promotion</label><select id="promotion"><option value="q">Queen</option><option value="r">Rook</option><option value="b">Bishop</option><option value="n">Knight</option></select></div>
+  </div>
+  <div class="status" style="margin-top:0">Tap a piece, then tap its destination. This board is for standalone study and reviewing positions; it does not read or overlay another app.</div>
+ </section>
+</aside>
+</main>
+<p class="foot">Stockfish is open-source chess software. Analysis runs on this device using WebAssembly when supported. Engine files are fetched from a public CDN on first use. Stockfish is GPL-3.0; this prototype is an independent interface and is not affiliated with the Stockfish project.</p>
+</div>
+<script type="module">
+import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm';
+const $=id=>document.getElementById(id);
+let game=new Chess(), selected=null, legal=[], flipped=false, worker=null, ready=false, searching=false, bestLines=new Map(), latestFen='';
+const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+const files='abcdefgh';
+function squareName(r,c){return files[c]+(8-r)}
+function render(){
+ const board=$('board');board.innerHTML='';
+ for(let vr=0;vr<8;vr++)for(let vc=0;vc<8;vc++){
+  const r=flipped?7-vr:vr,c=flipped?7-vc:vc,sq=squareName(r,c),p=game.get(sq);
+  const el=document.createElement('button');el.className='sq '+((r+c)%2?'dark':'light');el.dataset.sq=sq;
+  if(selected===sq)el.classList.add('selected');
+  if(legal.includes(sq))el.classList.add(p?'capture':'legal');
+  if(p){const span=document.createElement('span');span.className='piece';span.textContent=glyph[p.color+p.type];el.append(span)}
+  if(vc===0){const co=document.createElement('span');co.className='coordinates';co.textContent=8-r;el.append(co)}
+  if(vr===7){const co=document.createElement('span');co.className='coordinates';co.style.left='auto';co.style.right='4px';co.style.top='auto';co.style.bottom='3px';co.textContent=files[c];el.append(co)}
+  el.addEventListener('click',()=>tap(sq));board.append(el);
+ }
+ $('turnLabel').textContent=game.isGameOver()?(game.isCheckmate()?'Checkmate':game.isDraw()?'Draw':'Game over'):(game.turn()==='w'?'White':'Black')+' to move';
+ $('fenInput').value=game.fen();$('undoBtn').disabled=game.history().length===0;
+}
+function tap(sq){
+ const p=game.get(sq);
+ if(selected && legal.includes(sq)){
+  try{game.move({from:selected,to:sq,promotion:$('promotion').value});selected=null;legal=[];render();analyze()}catch(e){selected=null;legal=[];render()}return;
+ }
+ if(p&&p.color===game.turn()){
+  selected=sq;legal=game.moves({square:sq,verbose:true}).map(m=>m.to);
+ }else{selected=null;legal=[]}
+ render();
+}
+function setStatus(t,kind=''){ $('status').textContent=t;$('status').className='status '+kind}
+function uciMoveToSan(uci,fen){try{const g=new Chess(fen);const m=g.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});return m?m.san:uci}catch{return uci}}
+function initEngine(){
+ try{
+  const base='https://cdn.jsdelivr.net/npm/stockfish@19.0.1/bin/';
+  // Load the engine as a real worker URL. The matching WASM file is
+  // resolved beside this script by Stockfish.js; a Blob worker breaks that.
+  worker=new Worker(base+'stockfish-19-lite-single.js');
+  worker.onmessage=e=>onEngine(String(e.data));
+  worker.onerror=()=>{ready=false;$('enginePill').textContent='ENGINE • ERROR';setStatus('Stockfish failed to load. Check your internet connection, then refresh.','error')};
+  // Start the UCI handshake. Without this, Stockfish never sends uciok
+  // and the interface remains stuck on ENGINE • CONNECTING.
+  worker.postMessage('uci');
+ }catch(e){$('enginePill').textContent='ENGINE • ERROR';setStatus('This browser could not start the engine: '+(e.message||e),'error')}
+}
+function onEngine(line){
+ if(line==='uciok'){worker.postMessage('isready');return}
+ if(line==='readyok'){ready=true;$('enginePill').textContent='STOCKFISH 19 • READY';setStatus('Engine ready. Set up a position and select Analyze position.','ready');return}
+ if(line.startsWith('info ')){
+  const d=line.match(/\bdepth (\d+)/), sc=line.match(/\bscore (cp|mate) (-?\d+)/), pv=line.match(/\bpv (.+)$/), mp=line.match(/\bmultipv (\d+)/), n=line.match(/\bnodes (\d+)/);
+  const idx=mp?Number(mp[1]):1;
+  if(sc&&pv){const score=sc[1]==='mate'?'#'+sc[2]:(Number(sc[2])/100).toFixed(2);bestLines.set(idx,{score,pv:pv[1].split(' ')});}
+  if(d)$('depthLabel').textContent='Depth '+d[1];if(n)$('nodes').textContent=Number(n[1]).toLocaleString()+' nodes';
+  if(sc&&pv){const first=bestLines.get(1);if(first){$('eval').innerHTML=first.score+' <small>'+(first.score.startsWith('#')?'mate':'pawns')+'</small>';const v=first.score.startsWith('#')?(Number(first.score.slice(1))>0?10:-10):Number(first.score);const whitePct=Math.max(4,Math.min(96,50+v*5));$('evalFill').style.width=whitePct+'%';$('evalFill').style.background=v>=0?'linear-gradient(90deg,#e6e9ed,#7dc8a9)':'linear-gradient(90deg,#e6e9ed,#e7bd70)';}
+   renderLines();}
+ }
+ if(line.startsWith('bestmove')){searching=false;$('analyzeBtn').textContent='▶ Analyze position';setStatus('Analysis complete.','ready')}
+}
+function renderLines(){
+ const el=$('moveList');el.innerHTML='';
+ const count=Number($('lines').value);
+ for(let i=1;i<=count;i++){const x=bestLines.get(i);if(!x)continue;const row=document.createElement('div');row.className='move';const num=document.createElement('span');num.className='num';num.textContent=i+'.';const score=document.createElement('span');score.className='best';score.textContent=x.score;const pv=document.createElement('span');pv.textContent=x.pv.slice(0,8).map((m,j)=>uciMoveToSan(m,game.fen())).join(' ');row.append(num,score,pv);el.append(row)}
+ if(!el.children.length)el.innerHTML='<div class="sub">Waiting for engine output…</div>';
+}
+function analyze(){
+ if(!ready||!worker){setStatus('Engine is still loading.','');return}
+ if(searching)worker.postMessage('stop');
+ bestLines.clear();$('eval').innerHTML='… <small>calculating</small>';$('depthLabel').textContent='Searching';$('nodes').textContent='';$('moveList').innerHTML='<div class="sub">Calculating candidate lines…</div>';
+ latestFen=game.fen();searching=true;$('analyzeBtn').textContent='Analyzing…';setStatus('Stockfish is analyzing this position on your device.');
+ worker.postMessage('setoption name MultiPV value '+$('lines').value);
+ worker.postMessage('position fen '+latestFen);
+ worker.postMessage('go depth '+$('depth').value);
+}
+$('startBtn').onclick=()=>{game=new Chess();selected=null;legal=[];render();$('eval').innerHTML='— <small>waiting</small>';$('depthLabel').textContent='Depth —';$('moveList').innerHTML='<div class="sub">Analyze a position to see candidate moves.</div>';setStatus(ready?'Engine ready.':'Loading engine.');};
+$('undoBtn').onclick=()=>{game.undo();selected=null;legal=[];render();analyze()};
+$('flipBtn').onclick=()=>{flipped=!flipped;$('side').value=flipped?'black':'white';render()};
+$('side').onchange=()=>{flipped=$('side').value==='black';render()};
+$('analyzeBtn').onclick=analyze;
+$('lines').onchange=()=>{if(searching)analyze();else renderLines()};
+$('loadFen').onclick=()=>{try{game.load($('fenInput').value.trim());selected=null;legal=[];render();setStatus('Position loaded.','ready');analyze()}catch(e){setStatus('That FEN position is not valid.','error')}};
+render();initEngine();
+</script>
+</body>
+</html>
